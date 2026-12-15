@@ -1,30 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mayank Computer</title>
-    
+
     <!-- FOUC Prevention & Scroll Reset: set theme and reset scroll before paint -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
         window.scrollTo(0, 0);
-        (function() {
+        (function () {
             const stored = localStorage.getItem('theme');
             const theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@700&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+
     <!-- Leaflet Maps CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
     <!-- Styles -->
     <link rel="stylesheet" href="border-glow.css?v=1">
@@ -39,13 +43,20 @@
     <link rel="stylesheet" href="warp-text.css">
     <link rel="stylesheet" href="contact-glass.css?v=6">
     <link rel="stylesheet" href="scroll-reveal.css?v=2">
-    
-    <!-- GSAP & Leaflet Engines -->
+
+    <!-- GSAP, ScrollTrigger, Lenis & Leaflet Engines -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 </head>
+
 <body>
-    
+
+    <!-- Top-of-viewport progressive scroll blur (Softfocus style) -->
+    <div class="viewport-top-blur" aria-hidden="true"></div>
+
     <!-- Header Section -->
     <header class="navbar" id="navbar">
         <div class="navbar-container">
@@ -54,20 +65,29 @@
                 <span class="logo-icon">MC</span>
                 <span class="logo-text">Mayank Computer</span>
             </a>
-            
+
             <!-- Navigation Links -->
             <nav class="nav-links" id="nav-links">
-                <a href="#work">Our Work</a>
-                
+                <a href="/">Home</a>
+                <a href="#services">Services</a>
+
                 <!-- Products Dropdown -->
                 <div class="nav-item--dropdown">
-                    <button type="button" class="nav-dropdown-trigger" id="products-menu-trigger" aria-haspopup="true" aria-expanded="false">
+                    <button type="button" class="nav-dropdown-trigger" id="products-menu-trigger" aria-haspopup="true"
+                        aria-expanded="false">
                         <span>Products</span>
-                        <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="2 4 6 8 10 4"></polyline>
                         </svg>
                     </button>
-                    <div class="nav-dropdown" id="products-dropdown-menu" role="menu" aria-labelledby="products-menu-trigger">
+                    <div class="nav-dropdown" id="products-dropdown-menu" role="menu"
+                        aria-labelledby="products-menu-trigger">
+                        <a href="#products" role="menuitem">
+                            <span class="dd-icon">✨</span>
+                            <span class="dd-item-title">All Products</span>
+                        </a>
+                        <div class="nav-dropdown-divider"></div>
                         <a href="/products/wedding-cards" role="menuitem">
                             <span class="dd-icon">💍</span>
                             <span class="dd-item-title">Shadi Card</span>
@@ -96,17 +116,17 @@
                     </div>
                 </div>
 
-                <a href="#services">Services</a>
-                <a href="#about">About</a>
-                <a href="#location">Location</a>
+                <a href="#work">Gallery</a>
+                <a href="#about">About Us</a>
                 <a href="#contact" class="nav-link-contact">Contact</a>
             </nav>
-            
+
             <!-- Actions -->
             <div class="nav-actions">
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
                     <!-- Sun icon (shown in light mode) -->
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
                         <line x1="12" y1="1" x2="12" y2="3"></line>
                         <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -118,13 +138,15 @@
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                     </svg>
                     <!-- Moon icon (shown in dark mode) -->
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </button>
-                <a href="#contact" class="btn btn-primary">Contact &rarr;</a>
+                <a href="#contact" class="btn btn-primary">Get a Quote &rarr;</a>
                 <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
                         <line x1="3" y1="12" x2="21" y2="12"></line>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -142,300 +164,546 @@
             <div id="scroll-expand-hero"></div>
         </section>
 
-
-        <!-- Section 3: Our Work – Recent Prints + DepthCarousel -->
-        <section id="work" class="work-section">
-            <div class="section-container">
-                <div class="section-header">
-                    <span class="section-label">Our Work</span>
-                    <h2 class="section-title">Recent Prints</h2>
-                    <p class="section-subtitle">A look at invitations, cards, and large-format prints from our shop.</p>
+        <!-- Section 01: Introduction (Softfocus Editorial Style) -->
+        <section id="intro" class="intro-section" aria-labelledby="intro-heading">
+            <div class="intro-container">
+                <h2 id="intro-heading" class="intro-headline">
+                    <span class="intro-line">Welcome to Mayank Computer.</span>
+                    <span class="intro-line">
+                        Precision
+                        <span class="intro-pill" aria-hidden="true">
+                            <img src="wedding-card-showcase.jpg" alt="" class="intro-pill-img">
+                        </span>
+                        printing press, <span class="intro-muted">crafted</span>
+                    </span>
+                    <span class="intro-line intro-muted">
+                        with quality &amp;
+                        <span class="intro-pill" aria-hidden="true">
+                            <img src="print-production-showcase.jpg" alt="" class="intro-pill-img">
+                        </span>
+                        experience.
+                    </span>
+                </h2>
+                <p class="intro-subtext">
+                    From royal wedding invitations and business cards to large-format flex banners and office stationery
+                    — trusted printing craftsmanship for every occasion.
+                </p>
+                <div class="intro-actions">
+                    <a href="#about" class="intro-cta">
+                        <span>Learn More</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 5l7 7-7 7" />
+                        </svg>
+                    </a>
                 </div>
-                <!-- DepthCarousel container -->
-                <div id="recent-prints-carousel" class="recent-prints-carousel-wrap"></div>
+            </div>
+        </section>
+
+        <!-- Section 02: Our Printing Services (Horizontal Showcase) -->
+        <section id="studio-services" class="studio-services-section" aria-labelledby="studio-services-heading">
+            <div class="studio-card-shell">
+                <div class="studio-layout">
+                    <!-- Left Side: Content & Controls -->
+                    <div class="studio-info">
+                        <div class="studio-info-top">
+                            <span class="studio-eyebrow">Our Services</span>
+                            <h2 id="studio-services-heading" class="studio-heading">
+                                Complete Printing Services.
+                            </h2>
+                            <p class="studio-desc">
+                                From royal wedding cards to vibrant flex banners and sharp business stationery — explore
+                                every printing service we offer at Mayank Computer.
+                            </p>
+                        </div>
+                        <div class="studio-controls-row">
+                            <div class="studio-nav" role="group" aria-label="Services carousel navigation">
+                                <button type="button" class="studio-nav-btn" id="studio-prev-btn"
+                                    aria-label="Previous service">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M15 18l-6-6 6-6" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="studio-nav-btn" id="studio-next-btn"
+                                    aria-label="Next service">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M9 18l6-6-6-6" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <a href="#services" class="studio-all-btn">
+                                <span>View All Services</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Horizontal Service Cards -->
+                    <div class="studio-carousel-frame" id="studio-carousel-frame">
+                        <div class="studio-carousel-viewport" id="studio-carousel-viewport" tabindex="0" role="region"
+                            aria-label="Mayank Computer printing services">
+                            <div class="studio-drag-cursor" id="studio-drag-cursor" aria-hidden="true">Drag</div>
+                            <div class="studio-carousel-track" id="studio-carousel-track">
+                                <!-- Card 1: Wedding Card Printing -->
+                                <article class="studio-service-card">
+                                    <img src="wedding-card-showcase.jpg"
+                                        alt="Wedding Card Printing with gold foil stamping" class="studio-service-img"
+                                        loading="lazy" decoding="async">
+                                    <div class="studio-card-notch" aria-hidden="true">
+                                        <span class="studio-card-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path
+                                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                                </path>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <div class="studio-card-overlay">
+                                        <h3 class="studio-card-title">Wedding Card Printing</h3>
+                                        <p class="studio-card-desc">Royal Shadi cards, gold foil stamping &amp; custom
+                                            boxed suites.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Card 2: Visiting Card Printing -->
+                                <article class="studio-service-card">
+                                    <img src="card-front.jpg" alt="Visiting Card Printing on 350 to 400 GSM cardstock"
+                                        class="studio-service-img" loading="lazy" decoding="async">
+                                    <div class="studio-card-notch" aria-hidden="true">
+                                        <span class="studio-card-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                                <line x1="2" y1="10" x2="22" y2="10"></line>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <div class="studio-card-overlay">
+                                        <h3 class="studio-card-title">Visiting Card Printing</h3>
+                                        <p class="studio-card-desc">350–400 GSM business cards with matte, spot UV &amp;
+                                            foil.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Card 3: Poster Printing -->
+                                <article class="studio-service-card">
+                                    <img src="poster-art-showcase.jpg"
+                                        alt="Poster Printing in vibrant 12-color HD resolution"
+                                        class="studio-service-img" loading="lazy" decoding="async">
+                                    <div class="studio-card-notch" aria-hidden="true">
+                                        <span class="studio-card-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                                <polyline points="21 15 16 10 5 21"></polyline>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <div class="studio-card-overlay">
+                                        <h3 class="studio-card-title">Poster Printing</h3>
+                                        <p class="studio-card-desc">Vibrant 12-color HD posters &amp; promotional prints
+                                            in all sizes.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Card 4: ID Card Printing -->
+                                <article class="studio-service-card">
+                                    <img src="id-card.jpg" alt="ID Card Printing on durable 760-micron PVC"
+                                        class="studio-service-img" loading="lazy" decoding="async">
+                                    <div class="studio-card-notch" aria-hidden="true">
+                                        <span class="studio-card-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <div class="studio-card-overlay">
+                                        <h3 class="studio-card-title">ID Card Printing</h3>
+                                        <p class="studio-card-desc">Waterproof 760μ PVC school &amp; staff ID cards with
+                                            lanyards.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Card 5: Flex & Banner Printing -->
+                                <article class="studio-service-card">
+                                    <img src="print-production-showcase.jpg"
+                                        alt="Flex and Banner Printing for hoardings and events"
+                                        class="studio-service-img" loading="lazy" decoding="async">
+                                    <div class="studio-card-notch" aria-hidden="true">
+                                        <span class="studio-card-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                                <polyline points="2 17 12 22 22 17"></polyline>
+                                                <polyline points="2 12 12 17 22 12"></polyline>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <div class="studio-card-overlay">
+                                        <h3 class="studio-card-title">Flex &amp; Banner Printing</h3>
+                                        <p class="studio-card-desc">Weatherproof star flex banners, hoardings &amp;
+                                            event standees.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Card 6: Pamphlet & Brochure Printing -->
+                                <article class="studio-service-card">
+                                    <img src="letterhead-showcase.jpg"
+                                        alt="Pamphlet and Brochure Printing on premium paper" class="studio-service-img"
+                                        loading="lazy" decoding="async">
+                                    <div class="studio-card-notch" aria-hidden="true">
+                                        <span class="studio-card-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z">
+                                                </path>
+                                                <polyline points="14 2 14 8 20 8"></polyline>
+                                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <div class="studio-card-overlay">
+                                        <h3 class="studio-card-title">Pamphlet &amp; Brochure Printing</h3>
+                                        <p class="studio-card-desc">Crisp multi-fold brochures, flyers, pamphlets &amp;
+                                            letterheads.</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div><!-- /.studio-carousel-frame -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 03: Wedding Cards Collection (Paired Staggered Grid) -->
+        <section id="wedding-collection" class="wedding-collection-section"
+            aria-labelledby="wedding-collection-heading">
+            <div class="wc-container">
+                <div class="wc-header">
+                    <span class="wc-eyebrow">Wedding Cards Collection</span>
+                    <h2 id="wedding-collection-heading" class="wc-title">
+                        Beautiful invitations for life&rsquo;s most special celebrations.
+                    </h2>
+                    <p class="wc-subtitle">
+                        Explore our collection of thoughtfully designed wedding invitations, from timeless traditional
+                        styles to elegant modern creations.
+                    </p>
+                </div>
+
+                <div class="wc-grid" role="list">
+                    <!-- Pair 1, Card 1 -->
+                    <a href="/products/wedding-cards" class="wc-card" role="listitem"
+                        aria-label="Royal Gold Foil Suite — Shadi Card">
+                        <img src="wedding-card-showcase.jpg" alt="Royal Gold Foil Wedding Invitation Suite"
+                            class="wc-card-img" loading="lazy" decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Gold Foil</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Royal Gold Foil Suite</h3>
+                            <p class="wc-card-desc">Rich metallic cardstock with hot gold foil stamping.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pair 1, Card 2 -->
+                    <a href="/products/wedding-cards" class="wc-card wc-card--offset" role="listitem"
+                        aria-label="Laser-Cut Gatefold Card — Shadi Card">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80"
+                            alt="Laser-Cut Gatefold Wedding Card" class="wc-card-img" loading="lazy" decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Laser-Cut</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Laser-Cut Gatefold Card</h3>
+                            <p class="wc-card-desc">Intricate floral and geometric gatefold designs.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pair 2, Card 3 -->
+                    <a href="/products/wedding-cards" class="wc-card" role="listitem"
+                        aria-label="Midnight Velvet Box Set — Shadi Card">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80"
+                            alt="Midnight Velvet Boxed Wedding Invitation Set" class="wc-card-img" loading="lazy"
+                            decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Boxed Suite</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Midnight Velvet Box Set</h3>
+                            <p class="wc-card-desc">Rigid presentation boxes with matching wax-seal envelopes.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pair 2, Card 4 -->
+                    <a href="/products/wedding-cards" class="wc-card wc-card--offset" role="listitem"
+                        aria-label="Traditional Shahi Farman — Shadi Card">
+                        <img src="hero.jpg" alt="Traditional Shahi Farman Wedding Card" class="wc-card-img"
+                            loading="lazy" decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Traditional</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Traditional Shahi Farman</h3>
+                            <p class="wc-card-desc">Classic royal invitation cards crafted for grand celebrations.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pair 3, Card 5 -->
+                    <a href="/products/wedding-cards" class="wc-card" role="listitem"
+                        aria-label="Sanskrit Vedic Suite — Shadi Card">
+                        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80"
+                            alt="Traditional Red and Gold Sanskrit Vedic Wedding Card" class="wc-card-img"
+                            loading="lazy" decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Vedic</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Sanskrit Vedic Suite</h3>
+                            <p class="wc-card-desc">Traditional red &amp; gold Sanskrit wedding invitation.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pair 3, Card 6 -->
+                    <a href="/products/wedding-cards" class="wc-card wc-card--offset" role="listitem"
+                        aria-label="Emerald Wax Seal Card — Shadi Card">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80"
+                            alt="Emerald Monogram and Foil Wax Seal Wedding Card" class="wc-card-img" loading="lazy"
+                            decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Wax Seal</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Emerald Wax Seal Card</h3>
+                            <p class="wc-card-desc">Monogrammed envelope with custom foil wax seal.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pair 4, Card 7 -->
+                    <a href="/products/wedding-cards" class="wc-card" role="listitem"
+                        aria-label="Handmade Cotton Card — Shadi Card">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1000&q=80"
+                            alt="Handmade Deckled Edge Cotton Paper Wedding Card" class="wc-card-img" loading="lazy"
+                            decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Handmade</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Handmade Cotton Card</h3>
+                            <p class="wc-card-desc">Deckled edge cotton paper with fine calligraphy.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pair 4, Card 8 -->
+                    <a href="/products/wedding-cards" class="wc-card wc-card--offset" role="listitem"
+                        aria-label="Pastel Floral Gatefold — Shadi Card">
+                        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80"
+                            alt="Pastel Floral Gatefold Wedding Invitation Suite" class="wc-card-img" loading="lazy"
+                            decoding="async">
+                        <div class="wc-card-scrim" aria-hidden="true"></div>
+                        <span class="wc-card-tag">Floral</span>
+                        <div class="wc-card-notch" aria-hidden="true">
+                            <span class="wc-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="wc-card-content">
+                            <h3 class="wc-card-title">Pastel Floral Gatefold</h3>
+                            <p class="wc-card-desc">Soft pastel floral gatefold wedding suite.</p>
+                        </div>
+                    </a>
+                </div>
             </div>
         </section>
 
 
-        <section id="products" class="products-section">
-            <!-- Giant Background Watermark -->
-            <div class="products-watermark" aria-hidden="true">PRINTING</div>
-
-            <!-- Circuit Traces Background SVG -->
-            <div class="products-circuit-bg" aria-hidden="true">
-                <svg class="products-circuit-svg" viewBox="0 0 1440 750" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Left circuit traces in natural oceanic slate-teal glow -->
-                    <path d="M-40 220 L180 220 L260 300 L420 300" stroke="rgba(56, 140, 180, 0.28)" stroke-width="1.5" stroke-dasharray="4 4" />
-                    <circle cx="420" cy="300" r="4" fill="#38a0c8" />
-                    <circle cx="420" cy="300" r="10" fill="rgba(56, 140, 180, 0.18)" />
-                    
-                    <path d="M-40 460 L140 460 L220 540 L350 540" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.5" />
-                    <circle cx="350" cy="540" r="3.5" fill="#ffffff" />
-                    <circle cx="350" cy="540" r="8" fill="rgba(255, 255, 255, 0.14)" />
-
-                    <!-- Right circuit traces in natural oceanic slate-teal glow -->
-                    <path d="M1480 210 L1240 210 L1160 290 L1010 290" stroke="rgba(56, 140, 180, 0.28)" stroke-width="1.5" stroke-dasharray="4 4" />
-                    <circle cx="1010" cy="290" r="4" fill="#38a0c8" />
-                    <circle cx="1010" cy="290" r="10" fill="rgba(56, 140, 180, 0.18)" />
-
-                    <path d="M1480 480 L1280 480 L1200 560 L1070 560" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.5" />
-                    <circle cx="1070" cy="560" r="3.5" fill="#ffffff" />
-                </svg>
-            </div>
-
-            <div class="section-container">
-                <div class="section-header">
-                    <span class="section-label">Products</span>
-                    <h2 class="section-title">What We Print</h2>
-                    <p class="section-subtitle">Explore our signature print collections and custom finishes.</p>
+        <!-- Section 3: Our Work – Editorial Staggered Showcase -->
+        <section id="work" class="work-section" aria-labelledby="work-heading">
+            <div class="work-container">
+                <!-- Editorial Hero Header -->
+                <div class="work-hero">
+                    <div class="work-hero-content">
+                        <h2 id="work-heading" class="work-hero-title">
+                            Our Work,<br>Made to Impress
+                        </h2>
+                        <div class="work-hero-aside">
+                            <p class="work-hero-desc">
+                                Discover thoughtfully crafted prints that bring together timeless design, crisp detail,
+                                and distinctive character.
+                            </p>
+                            <div class="work-hero-arrow" aria-hidden="true">
+                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 7L29 29M29 29V11M29 29H11" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="square" stroke-linejoin="miter" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Product Tabs Bar -->
-                <div class="product-tabs-nav" role="tablist">
-                    <button class="product-tab-btn active" data-tab="school-id-cards" role="tab" aria-selected="true">
-                        <span>🎓 School / ID Cards</span>
-                    </button>
-                    <button class="product-tab-btn" data-tab="wedding-cards" role="tab" aria-selected="false">
-                        <span>💍 Shadi Cards</span>
-                    </button>
-                    <button class="product-tab-btn" data-tab="visiting-cards" role="tab" aria-selected="false">
-                        <span>🪪 Visiting Cards</span>
-                    </button>
-                    <button class="product-tab-btn" data-tab="poster-printing" role="tab" aria-selected="false">
-                        <span>🖼️ Posters &amp; Flex</span>
-                    </button>
-                    <button class="product-tab-btn" data-tab="letterhead-printing" role="tab" aria-selected="false">
-                        <span>📄 Letterheads</span>
-                    </button>
-                    <button class="product-tab-btn" data-tab="photocopy-xerox" role="tab" aria-selected="false">
-                        <span>📠 Photocopy &amp; Xerox</span>
-                    </button>
-                </div>
-
-                <!-- Product Panels -->
-                <div class="product-panels">
-                    
-                    <!-- Panel 1: School / ID Cards (Interactive 3D Lanyard) -->
-                    <div class="product-panel active" id="panel-school-id-cards" role="tabpanel">
-                        <div class="product-showcase-grid">
-                            <div class="card-showcase-wrapper">
-                                <div class="lanyard-showcase-container" id="lanyard-container" aria-label="Interactive 3D Hanging Lanyard ID Badge">
-                                    <div class="lanyard-badge-hint">Drag badge to swing 3D lanyard</div>
-                                </div>
-                            </div>
-                            <div class="product-details-col">
-                                <div class="product-details-header">
-                                    <h3 class="product-details-title">PVC ID Cards &amp; Custom Lanyards</h3>
-                                    <p class="product-details-desc">
-                                        Durable, waterproof 760-micron solid PVC cards with custom printed satin lanyards, barcode / RFID encoding, and fast turnaround for schools, colleges, and staff.
-                                    </p>
-                                </div>
-                                <div class="product-pills-row">
-                                    <span class="prod-pill">✨ Solid 760μ PVC</span>
-                                    <span class="prod-pill">⚡ Barcode &amp; RFID</span>
-                                    <span class="prod-pill">🎀 Custom Satin Lanyard</span>
-                                    <span class="prod-pill">📦 Bulk School Orders</span>
-                                </div>
-                                <div class="product-cta-actions">
-                                    <a href="#contact" class="btn btn-primary">Get School ID Quote &rarr;</a>
-                                </div>
-                            </div>
+                <!-- Staggered 4-Card Work Showcase -->
+                <div class="work-showcase-grid" role="list">
+                    <!-- Card 1: Royal Shadi Cards -->
+                    <a href="/products/wedding-cards" class="work-card work-card--step-1" role="listitem"
+                        aria-label="Royal Shadi Cards — Wedding category">
+                        <div class="work-card-media">
+                            <img src="wedding-card-showcase.jpg" alt="Royal Shadi Cards with gold foil stamping"
+                                class="work-card-img" loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
                         </div>
-                    </div>
-
-                    <!-- Panel 2: Shadi Cards (Interactive 3D Luxury Wedding Card) -->
-                    <div class="product-panel" id="panel-wedding-cards" role="tabpanel">
-                        <div class="product-showcase-grid">
-                            <div class="card-showcase-wrapper">
-                                <div class="card-scene" aria-label="Interactive 3D Luxury Wedding Card">
-                                    <div class="card-3d">
-                                        <div class="card-face card-face--foil">
-                                            <img src="wedding-card-showcase.jpg" alt="Luxury Royal Shadi Wedding Card" class="card-img-texture" loading="lazy" decoding="async">
-                                            <div class="card-gloss"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-ambient-glow card-ambient-glow--gold"></div>
-                                <div class="card-hint-text">Hover &amp; drag to view 3D gold sheen</div>
-                            </div>
-                            <div class="product-details-col">
-                                <div class="product-details-header">
-                                    <h3 class="product-details-title">Royal Wedding &amp; Shadi Cards</h3>
-                                    <p class="product-details-desc">
-                                        Bespoke wedding invitation suites crafted on premium metallic cardstock with rich gold foil stamping, laser die-cut patterns, and elegant boxed sets.
-                                    </p>
-                                </div>
-                                <div class="product-pills-row">
-                                    <span class="prod-pill">✨ Gold Foil Stamping</span>
-                                    <span class="prod-pill">✂️ Laser Die-Cut</span>
-                                    <span class="prod-pill">👑 Boxed Suites</span>
-                                    <span class="prod-pill">💌 Multi-Fold Inserts</span>
-                                </div>
-                                <div class="product-cta-actions">
-                                    <a href="/products/wedding-cards" class="btn btn-primary">Explore Shadi Collection &rarr;</a>
-                                </div>
-                            </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
                         </div>
-                    </div>
-
-                    <!-- Panel 3: Visiting Cards (Interactive 3D Flip Card) -->
-                    <div class="product-panel" id="panel-visiting-cards" role="tabpanel">
-                        <div class="product-showcase-grid">
-                            <div class="card-showcase-wrapper">
-                                <div class="card-scene" id="card-3d-scene" aria-label="Interactive 3D Visiting Card with Parallax Tilt">
-                                    <div class="card-3d" id="main-3d-card">
-                                        <div class="card-face card-face--front">
-                                            <img src="card-front.jpg" alt="Luxury Gold Visiting Card Front" class="card-img-texture" loading="lazy" decoding="async">
-                                            <div class="card-gloss" id="card-gloss-layer"></div>
-                                        </div>
-                                        <div class="card-face card-face--back">
-                                            <img src="card-back.jpg" alt="Luxury Black &amp; Gold Visiting Card Back" class="card-img-texture" loading="lazy" decoding="async">
-                                            <div class="card-gloss"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-ambient-glow"></div>
-                                <div class="card-controls">
-                                    <button type="button" class="card-flip-btn" id="card-flip-action">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                                        <span>Flip Card</span>
-                                    </button>
-                                </div>
-                                <div class="card-hint-text">Hover to tilt · Click button to flip</div>
-                            </div>
-                            <div class="product-details-col">
-                                <div class="product-details-header">
-                                    <h3 class="product-details-title">Luxury Visiting &amp; Business Cards</h3>
-                                    <p class="product-details-desc">
-                                        Sharp, high-impact business cards printed on ultra-heavy 350–400 GSM cardstock with velvet matte, spot UV, gold foil, and optional smart NFC.
-                                    </p>
-                                </div>
-                                <div class="product-pills-row">
-                                    <span class="prod-pill">💎 350–400 GSM Art Card</span>
-                                    <span class="prod-pill">✨ Velvet &amp; Matte</span>
-                                    <span class="prod-pill">🌟 Gold / Silver Foil</span>
-                                    <span class="prod-pill">📲 Smart NFC Chip</span>
-                                </div>
-                                <div class="product-cta-actions">
-                                    <a href="#contact" class="btn btn-primary">Order Visiting Cards &rarr;</a>
-                                </div>
-                            </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Royal Shadi Cards</span>
+                            <span class="work-card-pill">Wedding</span>
                         </div>
-                    </div>
+                    </a>
 
-                    <!-- Panel 4: Posters & Large Format Flex -->
-                    <div class="product-panel" id="panel-poster-printing" role="tabpanel">
-                        <div class="product-showcase-grid">
-                            <div class="card-showcase-wrapper">
-                                <div class="card-scene" aria-label="Interactive 3D Large Format Poster">
-                                    <div class="card-3d">
-                                        <div class="card-face">
-                                            <img src="poster-art-showcase.jpg" alt="Large Format Poster &amp; Flex Banner Showcase" class="card-img-texture" loading="lazy" decoding="async">
-                                            <div class="card-gloss"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-ambient-glow card-ambient-glow--cyan"></div>
-                                <div class="card-hint-text">Hover &amp; drag to view 3D poster tilt</div>
-                            </div>
-                            <div class="product-details-col">
-                                <div class="product-details-header">
-                                    <h3 class="product-details-title">Posters &amp; Flex Banners</h3>
-                                    <p class="product-details-desc">
-                                        Vibrant large-format posters, vinyl stickers, and weather-resistant flex banners printed with 12-color archival inks in high definition for shop hoardings and events.
-                                    </p>
-                                </div>
-                                <div class="product-pills-row">
-                                    <span class="prod-pill">🎨 12-Color HD Inks</span>
-                                    <span class="prod-pill">🌧️ Weatherproof Star Flex</span>
-                                    <span class="prod-pill">📐 Custom Sizes (A3 to 20ft)</span>
-                                    <span class="prod-pill">⚡ Same-Day Available</span>
-                                </div>
-                                <div class="product-cta-actions">
-                                    <a href="/products/posters" class="btn btn-primary">View Posters &amp; Banners &rarr;</a>
-                                </div>
-                            </div>
+                    <!-- Card 2: Luxury Visiting Cards -->
+                    <a href="#studio-services" class="work-card work-card--step-2" role="listitem" aria-label="Luxury Visiting Cards — Business category">
+                        <div class="work-card-media">
+                            <img src="card-front.jpg" alt="Luxury 350 GSM Visiting Cards with metallic finish"
+                                class="work-card-img" loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
                         </div>
-                    </div>
-
-                    <!-- Panel 5: Letterheads -->
-                    <div class="product-panel" id="panel-letterhead-printing" role="tabpanel">
-                        <div class="product-showcase-grid">
-                            <div class="card-showcase-wrapper">
-                                <div class="card-scene" aria-label="Interactive 3D Executive Letterhead">
-                                    <div class="card-3d">
-                                        <div class="card-face">
-                                            <img src="letterhead-showcase.jpg" alt="Executive Letterhead &amp; Corporate Stationery" class="card-img-texture" loading="lazy" decoding="async">
-                                            <div class="card-gloss"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-ambient-glow card-ambient-glow--slate"></div>
-                                <div class="card-hint-text">Hover &amp; drag to view 3D stationery tilt</div>
-                            </div>
-                            <div class="product-details-col">
-                                <div class="product-details-header">
-                                    <h3 class="product-details-title">Letterheads &amp; Corporate Stationery</h3>
-                                    <p class="product-details-desc">
-                                        Professional executive bond letterheads and branded envelopes, fully compatible with desktop laser and inkjet printers for clean daily correspondence.
-                                    </p>
-                                </div>
-                                <div class="product-pills-row">
-                                    <span class="prod-pill">📄 100 &amp; 120 GSM Bond</span>
-                                    <span class="prod-pill">🖨️ Laser &amp; Inkjet Safe</span>
-                                    <span class="prod-pill">✉️ Matching Envelopes</span>
-                                    <span class="prod-pill">📋 A4 &amp; Legal</span>
-                                </div>
-                                <div class="product-cta-actions">
-                                    <a href="#contact" class="btn btn-primary">Order Office Stationery &rarr;</a>
-                                </div>
-                            </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
                         </div>
-                    </div>
-
-                    <!-- Panel 6: Photocopy & Xerox -->
-                    <div class="product-panel" id="panel-photocopy-xerox" role="tabpanel">
-                        <div class="product-showcase-grid">
-                            <div class="card-showcase-wrapper">
-                                <div class="card-scene" aria-label="Interactive 3D Photocopy & Binding">
-                                    <div class="card-3d">
-                                        <div class="card-face">
-                                            <img src="print-production-showcase.jpg" alt="Digital Photocopy, Scan &amp; Binding Services" class="card-img-texture" loading="lazy" decoding="async">
-                                            <div class="card-gloss"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-ambient-glow card-ambient-glow--teal"></div>
-                                <div class="card-hint-text">Hover &amp; drag to view 3D print tilt</div>
-                            </div>
-                            <div class="product-details-col">
-                                <div class="product-details-header">
-                                    <h3 class="product-details-title">Photocopy, Print &amp; Binding</h3>
-                                    <p class="product-details-desc">
-                                        High-speed B&amp;W and vivid color photocopying, HD document scanning to PDF/Email, and professional spiral, wiro, or hardcover binding while you wait.
-                                    </p>
-                                </div>
-                                <div class="product-pills-row">
-                                    <span class="prod-pill">⚡ Instant Counter Service</span>
-                                    <span class="prod-pill">📚 Spiral &amp; Hardcover</span>
-                                    <span class="prod-pill">📑 B&amp;W and Color Copies</span>
-                                    <span class="prod-pill">🛡️ Heavy Copier Paper</span>
-                                </div>
-                                <div class="product-cta-actions">
-                                    <a href="#contact" class="btn btn-primary">Visit Our Counter &rarr;</a>
-                                </div>
-                            </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Luxury Visiting Cards</span>
+                            <span class="work-card-pill">Business</span>
                         </div>
-                    </div>
+                    </a>
 
-                </div>
-            </div>            </div>
+                    <!-- Card 3: Posters & Flex Banners -->
+                    <a href="/products/posters" class="work-card work-card--step-3" role="listitem"
+                        aria-label="Posters & Flex Banners — Large Format category">
+                        <div class="work-card-media">
+                            <img src="poster-art-showcase.jpg"
+                                alt="High-definition large format posters and flex banners" class="work-card-img"
+                                loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
                         </div>
-                    </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Posters &amp; Flex Banners</span>
+                            <span class="work-card-pill">Large Format</span>
+                        </div>
+                    </a>
 
+                    <!-- Card 4: Executive Letterheads -->
+                    <a href="#studio-services" class="work-card work-card--step-4" role="listitem" aria-label="Executive Letterheads — Stationery category">
+                        <div class="work-card-media">
+                            <img src="letterhead-showcase.jpg" alt="Executive bond letterheads and corporate stationery"
+                                class="work-card-img" loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Executive Letterheads</span>
+                            <span class="work-card-pill">Stationery</span>
+                        </div>
+                    </a>
                 </div>
             </div>
+            </div><!-- /#products-explorer -->
         </section>
+
 
         <!-- Section 5: Services -->
         <section id="services" class="services-section">
@@ -444,22 +712,27 @@
 
             <!-- Circuit Traces Background SVG -->
             <div class="services-circuit-bg" aria-hidden="true">
-                <svg class="services-circuit-svg" viewBox="0 0 1440 650" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="services-circuit-svg" viewBox="0 0 1440 650" fill="none" preserveAspectRatio="none"
+                    xmlns="http://www.w3.org/2000/svg">
                     <!-- Left circuit traces in violet glow -->
-                    <path d="M-40 180 L160 180 L240 260 L380 260" stroke="rgba(168, 85, 247, 0.3)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <path d="M-40 180 L160 180 L240 260 L380 260" stroke="rgba(168, 85, 247, 0.3)" stroke-width="1.5"
+                        stroke-dasharray="4 4" />
                     <circle cx="380" cy="260" r="4" fill="#a855f7" />
                     <circle cx="380" cy="260" r="10" fill="rgba(168, 85, 247, 0.2)" />
-                    
-                    <path d="M-40 340 L110 340 L190 420 L310 420" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+
+                    <path d="M-40 340 L110 340 L190 420 L310 420" stroke="rgba(255, 255, 255, 0.15)"
+                        stroke-width="1.5" />
                     <circle cx="310" cy="420" r="3.5" fill="#ffffff" />
                     <circle cx="310" cy="420" r="8" fill="rgba(255, 255, 255, 0.15)" />
 
                     <!-- Right circuit traces in violet glow -->
-                    <path d="M1480 190 L1260 190 L1180 270 L1040 270" stroke="rgba(168, 85, 247, 0.3)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <path d="M1480 190 L1260 190 L1180 270 L1040 270" stroke="rgba(168, 85, 247, 0.3)"
+                        stroke-width="1.5" stroke-dasharray="4 4" />
                     <circle cx="1040" cy="270" r="4" fill="#a855f7" />
                     <circle cx="1040" cy="270" r="10" fill="rgba(168, 85, 247, 0.2)" />
 
-                    <path d="M1480 360 L1300 360 L1220 440 L1100 440" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+                    <path d="M1480 360 L1300 360 L1220 440 L1100 440" stroke="rgba(255, 255, 255, 0.15)"
+                        stroke-width="1.5" />
                     <circle cx="1100" cy="440" r="3.5" fill="#ffffff" />
                     <circle cx="1100" cy="440" r="8" fill="rgba(255, 255, 255, 0.15)" />
                 </svg>
@@ -469,7 +742,8 @@
                 <div class="section-header section-header--left">
                     <span class="section-label">Services</span>
                     <h2 class="section-title">What We Do</h2>
-                    <p class="section-subtitle section-subtitle--left">Quality printing, fast turnaround, and friendly counter service.</p>
+                    <p class="section-subtitle section-subtitle--left">Quality printing, fast turnaround, and friendly
+                        counter service.</p>
                 </div>
 
                 <div class="services-grid">
@@ -510,7 +784,8 @@
                             <span class="service-card__stamp"><span>Mayank Press</span></span>
                         </div>
                         <h3 class="service-card__title">Poster Printing</h3>
-                        <p class="service-card__desc">Vibrant large-format posters and flex banners for events and shops.</p>
+                        <p class="service-card__desc">Vibrant large-format posters and flex banners for events and
+                            shops.</p>
                     </div>
 
                     <!-- Card 5: Letterhead Printing -->
@@ -530,10 +805,12 @@
                             <span class="service-card__stamp"><span>Mayank Press</span></span>
                         </div>
                         <h3 class="service-card__title">Photocopy &amp; Xerox</h3>
-                        <p class="service-card__desc">Quick black &amp; white or color copies, scanning, and binding.</p>
+                        <p class="service-card__desc">Quick black &amp; white or color copies, scanning, and binding.
+                        </p>
                     </div>
                 </div>
             </div>
+            </div><!-- /#products-explorer -->
         </section>
 
         <!-- Section 6: About Us -->
@@ -550,48 +827,57 @@
                         <span class="section-label">About Us</span>
                         <h2 class="section-title">Your local printing partner.</h2>
                         <div class="about-bio">
-                            <p>Founded by <strong>Mr. Bhagwat Prasad Chandra</strong>, Mayank Computer has been providing quality printing and design services for over 10 years.</p>
-                            <p>From custom wedding cards and business stationery to posters and everyday photocopies, we handle every print job with care and reliability.</p>
+                            <p>Founded by <strong>Mr. Bhagwat Prasad Chandra</strong>, Mayank Computer has been
+                                providing quality printing and design services for over 10 years.</p>
+                            <p>From custom wedding cards and business stationery to posters and everyday photocopies, we
+                                handle every print job with care and reliability.</p>
                         </div>
                         <div class="about-stats">
                             <div class="about-stat">
-                                <span class="about-stat__number" id="stat-years" data-countup-to="10" data-countup-suffix="+">0</span>
+                                <span class="about-stat__number" id="stat-years" data-countup-to="10"
+                                    data-countup-suffix="+">0</span>
                                 <span class="about-stat__label">Years Experience</span>
                             </div>
                             <div class="about-stat">
-                                <span class="about-stat__number" id="stat-clients" data-countup-to="5" data-countup-suffix="K+">0</span>
+                                <span class="about-stat__number" id="stat-clients" data-countup-to="5"
+                                    data-countup-suffix="K+">0</span>
                                 <span class="about-stat__label">Happy Clients</span>
                             </div>
                             <div class="about-stat">
-                                <span class="about-stat__number" id="stat-cards" data-countup-to="50" data-countup-suffix="K+">0</span>
+                                <span class="about-stat__number" id="stat-cards" data-countup-to="50"
+                                    data-countup-suffix="K+">0</span>
                                 <span class="about-stat__label">Cards Printed</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            </div><!-- /#products-explorer -->
         </section>
 
         <!-- Section 7: Visit Our Shop (MAYANK FLAX & PRINTING PRESS, Jaijaipur) — Apple Maps Styled -->
         <section id="location" class="location-section">
             <div class="section-container">
                 <div class="location-layout">
-                    <div class="location-info-card">
+                    <div class="location-info-card" data-reveal="fade-right">
                         <span class="section-label">Visit Our Shop</span>
-                        <h2 class="location-title">MAYANK FLAX &amp; PRINTING PRESS</h2>
-                        <div class="location-place-row">
+                        <h2 class="location-title" data-reveal="fade-up" data-delay="100">MAYANK FLAX &amp; PRINTING
+                            PRESS</h2>
+                        <div class="location-place-row" data-reveal="fade-up" data-delay="150">
                             <span class="location-pin-icon" aria-hidden="true">📍</span>
                             <span class="location-place-text">Jaijaipur</span>
                         </div>
-                        <p class="location-subtitle">Find us in Jaijaipur.</p>
-                        <div class="location-actions">
-                            <a href="https://maps.apple/p/1CZtFLBp4FnFHZ" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-directions" id="btn-get-directions">
+                        <p class="location-subtitle" data-reveal="fade-up" data-delay="200">Find us in Jaijaipur.</p>
+                        <div class="location-actions" data-reveal="fade-up" data-delay="300">
+                            <a href="https://maps.apple/p/1CZtFLBp4FnFHZ" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary btn-directions" id="btn-get-directions">
                                 <span>Get Directions</span>
                                 <span class="btn-arrow">&rarr;</span>
                             </a>
                         </div>
                     </div>
-                    <div class="location-map-wrap border-glow-card" id="shop-map-container">
+                    <div class="location-map-wrap border-glow-card" id="shop-map-container" data-reveal="fade-left"
+                        data-delay="200">
                         <div id="shop-leaflet-map" class="shop-map"></div>
                         <div class="apple-place-chip">
                             <span class="apple-chip-dot"></span>
@@ -599,13 +885,15 @@
                                 <span class="apple-chip-title">MAYANK FLAX &amp; PRINTING PRESS</span>
                                 <span class="apple-chip-sub">Printing &amp; Copy Service · Jaijaipur</span>
                             </div>
-                            <a href="https://maps.apple/p/1CZtFLBp4FnFHZ" target="_blank" rel="noopener noreferrer" class="apple-chip-btn" title="Open in Maps">
+                            <a href="https://maps.apple/p/1CZtFLBp4FnFHZ" target="_blank" rel="noopener noreferrer"
+                                class="apple-chip-btn" title="Open in Maps">
                                 ↗
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
+            </div><!-- /#products-explorer -->
         </section>
 
         <!-- Section 8: Ultra-Premium Glassmorphism Contact Section -->
@@ -615,22 +903,27 @@
 
             <!-- Circuit Traces Background SVG -->
             <div class="contact-circuit-bg" aria-hidden="true">
-                <svg class="contact-circuit-svg" viewBox="0 0 1440 650" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="contact-circuit-svg" viewBox="0 0 1440 650" fill="none" preserveAspectRatio="none"
+                    xmlns="http://www.w3.org/2000/svg">
                     <!-- Left circuit traces -->
-                    <path d="M-40 180 L160 180 L240 260 L380 260" stroke="rgba(45, 180, 140, 0.3)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <path d="M-40 180 L160 180 L240 260 L380 260" stroke="rgba(45, 180, 140, 0.3)" stroke-width="1.5"
+                        stroke-dasharray="4 4" />
                     <circle cx="380" cy="260" r="4" fill="#2eb88a" />
                     <circle cx="380" cy="260" r="10" fill="rgba(46, 184, 138, 0.2)" />
-                    
-                    <path d="M-40 340 L110 340 L190 420 L310 420" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+
+                    <path d="M-40 340 L110 340 L190 420 L310 420" stroke="rgba(255, 255, 255, 0.15)"
+                        stroke-width="1.5" />
                     <circle cx="310" cy="420" r="3.5" fill="#ffffff" />
                     <circle cx="310" cy="420" r="8" fill="rgba(255, 255, 255, 0.15)" />
 
                     <!-- Right circuit traces -->
-                    <path d="M1480 190 L1260 190 L1180 270 L1040 270" stroke="rgba(45, 180, 140, 0.3)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <path d="M1480 190 L1260 190 L1180 270 L1040 270" stroke="rgba(45, 180, 140, 0.3)"
+                        stroke-width="1.5" stroke-dasharray="4 4" />
                     <circle cx="1040" cy="270" r="4" fill="#2eb88a" />
                     <circle cx="1040" cy="270" r="10" fill="rgba(46, 184, 138, 0.2)" />
 
-                    <path d="M1480 360 L1300 360 L1220 440 L1100 440" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+                    <path d="M1480 360 L1300 360 L1220 440 L1100 440" stroke="rgba(255, 255, 255, 0.15)"
+                        stroke-width="1.5" />
                     <circle cx="1100" cy="440" r="3.5" fill="#ffffff" />
                     <circle cx="1100" cy="440" r="8" fill="rgba(255, 255, 255, 0.15)" />
                 </svg>
@@ -641,7 +934,8 @@
                     <!-- Left Column: Info & Direct Contacts -->
                     <div class="contact-info-panel">
                         <div class="contact-pill-badge">
-                            <svg class="contact-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="contact-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -650,15 +944,19 @@
                         </div>
 
                         <h2 class="contact-main-heading">Get in touch</h2>
-                        <p class="contact-subtext">Have questions or ready to place your order with Mayank Flax &amp; Printing Press?</p>
+                        <p class="contact-subtext">Have questions or ready to place your order with Mayank Flax &amp;
+                            Printing Press?</p>
 
                         <div class="contact-cards-stack">
                             <!-- Card 1: Calling (Calling Numbers: +91 97545 21645 & +91 99810 68812) -->
                             <div class="contact-card-glass contact-card-calling">
                                 <div class="calling-card-header">
                                     <div class="contact-card-icon-box">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                            </path>
                                         </svg>
                                     </div>
                                     <div class="contact-card-details">
@@ -677,10 +975,12 @@
                             </div>
 
                             <!-- Card 3: Email (Direct Gmail Compose) -->
-                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mayank.computer9@gmail.com&su=Printing%20Inquiry%20%E2%80%93%20Mayank%20Computer&body=Hi%20Mayank%20Computer%2C%0A%0AI%20would%20like%20to%20inquire%20about%20your%20printing%20services." target="_blank" rel="noopener noreferrer" class="contact-card-glass">
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mayank.computer9@gmail.com&su=Printing%20Inquiry%20%E2%80%93%20Mayank%20Computer&body=Hi%20Mayank%20Computer%2C%0A%0AI%20would%20like%20to%20inquire%20about%20your%20printing%20services."
+                                target="_blank" rel="noopener noreferrer" class="contact-card-glass">
                                 <div class="contact-card-left">
                                     <div class="contact-card-icon-box">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <rect x="2" y="4" width="20" height="16" rx="3"></rect>
                                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                                         </svg>
@@ -694,10 +994,12 @@
                             </a>
 
                             <!-- Card 4: Location -->
-                            <a href="https://maps.apple/p/1CZtFLBp4FnFHZ" target="_blank" rel="noopener noreferrer" class="contact-card-glass">
+                            <a href="https://maps.apple/p/1CZtFLBp4FnFHZ" target="_blank" rel="noopener noreferrer"
+                                class="contact-card-glass">
                                 <div class="contact-card-left">
                                     <div class="contact-card-icon-box">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
                                             <circle cx="12" cy="10" r="3"></circle>
                                         </svg>
@@ -716,28 +1018,40 @@
                     <div class="contact-form-glass-wrap">
                         <div class="form-header-badge">💬 Instant WhatsApp / Email</div>
                         <h3 class="contact-form-title">Send a Quick Inquiry</h3>
-                        <p class="contact-form-desc">Select a category and get an instant quote directly on WhatsApp or Email.</p>
+                        <p class="contact-form-desc">Select a category and get an instant quote directly on WhatsApp or
+                            Email.</p>
 
                         <!-- Service Category Chips -->
                         <div class="form-service-section-label">Select Service / Topic</div>
                         <div class="form-service-chips" id="form-service-chips">
-                            <button type="button" class="service-choice-chip active" data-service="Shadi / Wedding Cards">💍 Shadi Cards</button>
-                            <button type="button" class="service-choice-chip" data-service="Flex &amp; Poster Printing">🖼️ Flex / Posters</button>
-                            <button type="button" class="service-choice-chip" data-service="School &amp; PVC ID Cards">🪪 ID Cards</button>
-                            <button type="button" class="service-choice-chip" data-service="Visiting Cards">💼 Visiting Cards</button>
-                            <button type="button" class="service-choice-chip" data-service="Letterhead &amp; Stationery">📄 Letterhead</button>
-                            <button type="button" class="service-choice-chip" data-service="General Printing Query">✨ Other</button>
+                            <button type="button" class="service-choice-chip active"
+                                data-service="Shadi / Wedding Cards">💍 Shadi Cards</button>
+                            <button type="button" class="service-choice-chip"
+                                data-service="Flex &amp; Poster Printing">🖼️ Flex / Posters</button>
+                            <button type="button" class="service-choice-chip"
+                                data-service="School &amp; PVC ID Cards">🪪 ID Cards</button>
+                            <button type="button" class="service-choice-chip" data-service="Visiting Cards">💼 Visiting
+                                Cards</button>
+                            <button type="button" class="service-choice-chip"
+                                data-service="Letterhead &amp; Stationery">📄 Letterhead</button>
+                            <button type="button" class="service-choice-chip" data-service="General Printing Query">✨
+                                Other</button>
                         </div>
 
                         <form class="contact-glass-form" id="contact-glass-form">
-                            <input type="text" id="contact-name" class="contact-glass-input" name="name" placeholder="Your Name" required />
-                            <input type="text" id="contact-email" class="contact-glass-input" name="email" placeholder="Phone or Email (Optional)" />
-                            <textarea id="contact-message" class="contact-glass-textarea" name="message" placeholder="Describe your printing requirements, quantity, or questions..." required></textarea>
-                            
+                            <input type="text" id="contact-name" class="contact-glass-input" name="name"
+                                placeholder="Your Name" required />
+                            <input type="text" id="contact-email" class="contact-glass-input" name="email"
+                                placeholder="Phone or Email (Optional)" />
+                            <textarea id="contact-message" class="contact-glass-textarea" name="message"
+                                placeholder="Describe your printing requirements, quantity, or questions..."
+                                required></textarea>
+
                             <div class="contact-form-actions">
                                 <button type="button" id="btn-whatsapp-chat" class="btn-form-whatsapp">
                                     <svg viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.176 8.176 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.13-1.11l-.3-.18-3.07.81.82-2.99-.19-.31a8.188 8.188 0 0 1-1.26-4.45c0-4.54 3.7-8.24 8.24-8.24zm4.51 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.16-.48-.28z"/>
+                                        <path
+                                            d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.176 8.176 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.13-1.11l-.3-.18-3.07.81.82-2.99-.19-.31a8.188 8.188 0 0 1-1.26-4.45c0-4.54 3.7-8.24 8.24-8.24zm4.51 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.16-.48-.28z" />
                                     </svg>
                                     <span>Send via WhatsApp (+91 81090 97729)</span>
                                 </button>
@@ -749,6 +1063,7 @@
                     </div>
                 </div>
             </div>
+            </div><!-- /#products-explorer -->
         </section>
     </main>
 
@@ -780,7 +1095,7 @@
     <!-- Interactive Floating WhatsApp Assistant Widget -->
     <div class="wa-floating-widget" id="wa-floating-widget">
         <div class="wa-floating-pill">Need quick help? Chat on WhatsApp 👋</div>
-        
+
         <!-- Popup Chat Window -->
         <div class="wa-chat-popup" id="wa-chat-popup">
             <div class="wa-chat-header">
@@ -788,55 +1103,63 @@
                     <div class="wa-header-avatar">MC</div>
                     <div class="wa-header-info">
                         <span class="wa-header-title">Mayank Computer</span>
-                        <span class="wa-header-status"><span class="wa-online-dot"></span> Online · Replies in &lt; 5m</span>
+                        <span class="wa-header-status"><span class="wa-online-dot"></span> Online · Replies in &lt;
+                            5m</span>
                     </div>
                 </div>
-                <button type="button" class="wa-chat-close" id="wa-chat-close" aria-label="Close WhatsApp chat">&times;</button>
+                <button type="button" class="wa-chat-close" id="wa-chat-close"
+                    aria-label="Close WhatsApp chat">&times;</button>
             </div>
-            
+
             <div class="wa-chat-body">
                 <div class="wa-message-bubble">
                     Namaste! 🙏 Welcome to Mayank Computer. How can we help you with your printing needs today?
                     <div class="wa-message-time">Just now</div>
                 </div>
-                
+
                 <div class="wa-quick-options-title">त्वरित पूछताछ (Quick Inquiries):</div>
                 <div class="wa-quick-btn-list">
-                    <button type="button" class="wa-quick-btn" data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे शादी कार्ड (Wedding Cards) के नए डिज़ाइन, सैंपल और रेट लिस्ट की जानकारी चाहिए।">
+                    <button type="button" class="wa-quick-btn"
+                        data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे शादी कार्ड (Wedding Cards) के नए डिज़ाइन, सैंपल और रेट लिस्ट की जानकारी चाहिए।">
                         <span>💍 शादी कार्ड डिज़ाइन व रेट (Wedding Cards)</span>
                         <span>→</span>
                     </button>
-                    <button type="button" class="wa-quick-btn" data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे फ्लेक्स बैनर / पोस्टर (Flex &amp; Poster Printing) के साइज और रेट जानने हैं।">
+                    <button type="button" class="wa-quick-btn"
+                        data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे फ्लेक्स बैनर / पोस्टर (Flex &amp; Poster Printing) के साइज और रेट जानने हैं।">
                         <span>🖼️ फ्लेक्स / पोस्टर प्रिंटिंग (Flex &amp; Posters)</span>
                         <span>→</span>
                     </button>
-                    <button type="button" class="wa-quick-btn" data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे स्कूल/कॉलेज पीवीसी आईडी कार्ड या विज़िटिंग कार्ड (PVC ID &amp; Visiting Cards) प्रिंट कराने हैं।">
+                    <button type="button" class="wa-quick-btn"
+                        data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे स्कूल/कॉलेज पीवीसी आईडी कार्ड या विज़िटिंग कार्ड (PVC ID &amp; Visiting Cards) प्रिंट कराने हैं।">
                         <span>🪪 स्कूल आईडी व विज़िटिंग कार्ड (ID &amp; Visiting Cards)</span>
                         <span>→</span>
                     </button>
-                    <button type="button" class="wa-quick-btn" data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे प्रिंटिंग कार्य के लिए कोटेशन व जानकारी चाहिए। कृपया संपर्क करें।">
+                    <button type="button" class="wa-quick-btn"
+                        data-text="नमस्ते मयंक कंप्यूटर! 🙏 मुझे प्रिंटिंग कार्य के लिए कोटेशन व जानकारी चाहिए। कृपया संपर्क करें।">
                         <span>💬 कस्टम प्रिंटिंग कोटेशन (Custom Quote)</span>
                         <span>→</span>
                     </button>
                 </div>
             </div>
-            
+
             <div class="wa-chat-footer">
                 <input type="text" class="wa-custom-input" id="wa-custom-input" placeholder="Type your message..." />
                 <button type="button" class="wa-custom-send-btn" id="wa-custom-send-btn" aria-label="Send on WhatsApp">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13"></line>
                         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                     </svg>
                 </button>
             </div>
         </div>
-        
+
         <!-- Floating Trigger Button -->
         <button type="button" class="wa-floating-trigger" id="wa-floating-trigger" aria-label="Open WhatsApp Chat">
             <div class="wa-trigger-pulse"></div>
             <svg class="wa-icon-whatsapp" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.176 8.176 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.13-1.11l-.3-.18-3.07.81.82-2.99-.19-.31a8.188 8.188 0 0 1-1.26-4.45c0-4.54 3.7-8.24 8.24-8.24zm4.51 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.16-.48-.28z"/>
+                <path
+                    d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.176 8.176 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.88-.38-4.13-1.11l-.3-.18-3.07.81.82-2.99-.19-.31a8.188 8.188 0 0 1-1.26-4.45c0-4.54 3.7-8.24 8.24-8.24zm4.51 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.16-.48-.28z" />
             </svg>
             <span class="wa-icon-close">&times;</span>
         </button>
@@ -845,4 +1168,5 @@
     <!-- Scripts -->
     <script type="module" src="script.js?v=4"></script>
 </body>
+
 </html>

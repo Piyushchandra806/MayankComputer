@@ -4,15 +4,39 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ── Navbar Scroll Behavior ──
+  // ── Lenis Smooth Scroll + GSAP ScrollTrigger Sync ──
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+  if (!prefersReducedMotion && typeof window.Lenis === 'function') {
+    lenis = new window.Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 0.95
+    });
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      lenis.on('scroll', window.ScrollTrigger.update);
+      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+    window.addEventListener('pagehide', () => lenis.destroy());
+  }
+
+  // ── Navbar Scroll Behavior & Top Blur ──
   const navbar = document.getElementById('navbar');
-  if (navbar) {
+  const topBlur = document.querySelector('.viewport-top-blur');
+  if (navbar || topBlur) {
     const onScroll = () => {
-      if (window.scrollY > 40) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
+      const scrolled = window.scrollY > 24;
+      if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 40);
+      if (topBlur) topBlur.classList.toggle('is-active', scrolled);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();

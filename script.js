@@ -1,6 +1,5 @@
 import { LightRays } from './light-rays.js';
 import { ScrollExpand } from './scroll-expand.js';
-import { DepthCarousel } from './depth-carousel.js';
 import { PixelateHover } from './pixelate-hover.js';
 import { CountUp } from './count-up.js';
 import { Lanyard } from './lanyard.js';
@@ -36,13 +35,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initThemeToggle();
     initBorderGlow();
-    initLocationMap();
+    const locationSection = document.getElementById('location');
+    if (locationSection) {
+        const mapObserver = new IntersectionObserver((entries, observer) => {
+            if (entries[0].isIntersecting) {
+                initLocationMap();
+                observer.disconnect();
+            }
+        }, { rootMargin: '400px 0px' });
+        mapObserver.observe(locationSection);
+    } else {
+        initLocationMap();
+    }
+
     initWarpText('#thankyou-warp-text', {
         scrollSpeed: 0.085,
         speed: 0.85
     });
     const scrollReveal = initScrollReveal();
-    
+
     const navbar = document.getElementById('navbar');
     const mobileToggle = document.getElementById('mobile-toggle');
     const navLinks = document.getElementById('nav-links');
@@ -71,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle mobile menu toggle
     mobileToggle.addEventListener('click', () => {
         navLinks.classList.toggle('active');
-        
+
         // Toggle icon between hamburger and close
         const svg = mobileToggle.querySelector('svg');
         if (navLinks.classList.contains('active')) {
@@ -200,43 +211,315 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Initialize DepthCarousel — Recent Prints Section
-    const carouselContainer = document.getElementById('recent-prints-carousel');
-    if (carouselContainer) {
-        const observer = new IntersectionObserver((entries, obs) => {
-            if (entries[0].isIntersecting) {
-                new DepthCarousel(carouselContainer, {
-                    items: [
-                        { image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&h=1000&q=85', alt: 'Bespoke Wedding Invitation Suite' },
-                        { image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&h=1000&q=85', alt: 'Gold Foil Visiting Cards' },
-                        { image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&h=1000&q=85', alt: 'PVC ID Cards' },
-                        { image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&h=1000&q=85', alt: 'Vibrant Event Poster' },
-                        { image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&h=1000&q=85', alt: 'Executive Letterhead' },
-                        { image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&h=1000&q=85', alt: 'Fine Art Canvas Print' }
-                    ],
-                    cardWidth: 300,
-                    cardHeight: 400,
-                    radius: 20,
-                    depth: 220,
-                    spread: 90,
-                    tilt: 22,
-                    tiltDirection: 'right',
-                    perspective: 1400,
-                    visibleCards: 4,
-                    falloff: 0.2,
-                    blur: 6,
-                    duration: 700,
+    // Section 01 (Intro), Section 02 (Services), Our Work & Collection — Lenis + GSAP ScrollTrigger
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenisInstance = null;
+    let gsapCtx = null;
+
+    if (!prefersReducedMotion && typeof window.Lenis === 'function') {
+        lenisInstance = new window.Lenis({
+            lerp: 0.085,
+            smoothWheel: true,
+            syncTouch: false,
+            wheelMultiplier: 0.95
+        });
+
+        // Smooth anchor navigation via Lenis
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#' || anchor.hasAttribute('data-work-tab') || anchor.hasAttribute('data-product-tab')) return;
+            anchor.addEventListener('click', (e) => {
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    lenisInstance.scrollTo(target, { offset: -64, duration: 1.1 });
+                }
+            });
+        });
+    }
+
+    if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        if (lenisInstance) {
+            lenisInstance.on('scroll', window.ScrollTrigger.update);
+            const tick = (time) => lenisInstance.raf(time * 1000);
+            window.gsap.ticker.add(tick);
+            window.gsap.ticker.lagSmoothing(0);
+        }
+
+        gsapCtx = window.gsap.context(() => {
+            // Softfocus-style navbar entrance
+            const navContainer = document.querySelector('.navbar-container');
+            if (navContainer) {
+                window.gsap.from(navContainer, {
+                    y: -14,
+                    opacity: 0,
+                    duration: 0.75,
                     ease: 'power3.out',
-                    autoplay: true,
-                    autoplayDelay: 3500,
-                    loop: true,
-                    showControls: true,
-                    showIndicators: true
+                    clearProps: 'all'
                 });
-                obs.disconnect();
             }
-        }, { rootMargin: '400px 0px' });
-        observer.observe(carouselContainer);
+
+            // Subtle motion-only ScrollTrigger reveals (never lock elements at opacity: 0)
+            const animateSection = (selector, triggerSelector) => {
+                const els = document.querySelectorAll(selector);
+                if (!els.length) return;
+                window.gsap.from(els, {
+                    y: 20,
+                    duration: 0.75,
+                    stagger: 0.07,
+                    ease: 'power3.out',
+                    clearProps: 'transform',
+                    scrollTrigger: {
+                        trigger: triggerSelector,
+                        start: 'top 95%',
+                        once: true
+                    }
+                });
+            };
+
+            animateSection('.intro-line, .intro-subtext, .intro-actions', '#intro');
+            animateSection('.studio-info, .studio-carousel-frame', '#studio-services');
+            animateSection('.wc-header', '#wedding-collection');
+            animateSection('.work-hero-title, .work-hero-aside, .work-card', '#work');
+
+            // Wedding Cards Collection: Paired GSAP ScrollTrigger Staggered Grid Reveal (2 cards per batch)
+            const wcCards = Array.from(document.querySelectorAll('.wc-grid .wc-card'));
+            if (wcCards.length > 0) {
+                const isDesktop = window.innerWidth > 768;
+                for (let i = 0; i < wcCards.length; i += 2) {
+                    const pair = wcCards.slice(i, i + 2);
+                    window.gsap.fromTo(
+                        pair,
+                        {
+                            opacity: 0,
+                            y: 50,
+                            filter: isDesktop ? 'blur(5px)' : 'blur(0px)'
+                        },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            filter: 'blur(0px)',
+                            duration: 0.85,
+                            stagger: 0.14,
+                            ease: 'power3.out',
+                            clearProps: 'filter',
+                            scrollTrigger: {
+                                trigger: pair[0],
+                                start: 'top 88%',
+                                end: 'bottom 20%',
+                                toggleActions: 'play none none reverse'
+                            }
+                        }
+                    );
+                }
+            }
+
+            // Sticky Stacking Section Transition: #wedding-collection recedes behind #work as #work rises over it (zero pin jump)
+            const wcSection = document.getElementById('wedding-collection');
+            const workSection = document.getElementById('work');
+            if (wcSection && workSection) {
+                const wcInner = wcSection.querySelector('.wc-container');
+                if (wcInner) {
+                    const isDesktop = window.innerWidth > 768;
+                    window.gsap.to(wcInner, {
+                        y: () => window.innerHeight,
+                        scale: 0.96,
+                        opacity: 0.7,
+                        filter: isDesktop ? 'blur(2px)' : 'blur(0px)',
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: workSection,
+                            start: 'top bottom',
+                            end: 'top top',
+                            scrub: true,
+                            invalidateOnRefresh: true
+                        }
+                    });
+                }
+            }
+        });
+
+        // Refresh ScrollTrigger once all images/fonts settle
+        window.addEventListener('load', () => window.ScrollTrigger.refresh(), { once: true });
+    } else if (lenisInstance) {
+        const raf = (time) => {
+            lenisInstance.raf(time);
+            requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+    }
+
+    window.addEventListener('pagehide', () => {
+        if (gsapCtx) gsapCtx.revert();
+        if (lenisInstance) lenisInstance.destroy();
+    });
+
+    // Top-of-viewport progressive scroll blur & adaptive navbar contrast
+    const topBlurEl = document.querySelector('.viewport-top-blur');
+    const navbarEl = document.getElementById('navbar');
+    const updateNavbarSurface = () => {
+        const y = window.scrollY;
+        const onLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (topBlurEl) {
+            topBlurEl.classList.toggle('is-active', y > 24);
+            topBlurEl.classList.toggle('is-on-light', onLight);
+        }
+        if (navbarEl) {
+            navbarEl.classList.toggle('navbar--on-light', onLight);
+        }
+    };
+
+    window.addEventListener('scroll', updateNavbarSurface, { passive: true });
+    window.addEventListener('resize', updateNavbarSurface, { passive: true });
+    const themeObserver = new MutationObserver(updateNavbarSurface);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    updateNavbarSurface();
+
+    const studioFrame = document.getElementById('studio-carousel-frame');
+    const studioViewport = document.getElementById('studio-carousel-viewport');
+    const studioPrevBtn = document.getElementById('studio-prev-btn');
+    const studioNextBtn = document.getElementById('studio-next-btn');
+    const studioDragCursor = document.getElementById('studio-drag-cursor');
+
+    if (studioViewport && studioPrevBtn && studioNextBtn) {
+        const studioCards = Array.from(studioViewport.querySelectorAll('.studio-service-card'));
+        let didDrag = false;
+
+        const getStepSize = () => {
+            const card = studioCards[0];
+            if (!card) return 340;
+            const track = studioViewport.querySelector('.studio-carousel-track');
+            const gap = track ? parseFloat(getComputedStyle(track).gap) || 20 : 20;
+            return card.getBoundingClientRect().width + gap;
+        };
+
+        const updateNavButtons = () => {
+            const maxScroll = studioViewport.scrollWidth - studioViewport.clientWidth;
+            const atStart = studioViewport.scrollLeft <= 2;
+            const atEnd = studioViewport.scrollLeft >= maxScroll - 2;
+            studioPrevBtn.disabled = atStart;
+            studioNextBtn.disabled = atEnd;
+            if (studioFrame) {
+                studioFrame.classList.toggle('has-left-fade', !atStart);
+                studioFrame.classList.toggle('at-end', atEnd);
+            }
+        };
+
+        // Focus-blur interaction: hovering (desktop) or clicking/tapping (mobile & desktop) blurs all other cards
+        const setFocusedCard = (targetCard) => {
+            if (!targetCard) {
+                studioViewport.classList.remove('has-focus');
+                studioCards.forEach(c => c.classList.remove('is-focused'));
+                return;
+            }
+            studioViewport.classList.add('has-focus');
+            studioCards.forEach(c => c.classList.toggle('is-focused', c === targetCard));
+        };
+
+        studioCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (window.matchMedia('(hover: hover)').matches) {
+                    setFocusedCard(card);
+                }
+            });
+            card.addEventListener('click', (e) => {
+                if (didDrag) return;
+                e.stopPropagation();
+                const alreadyFocused = card.classList.contains('is-focused') && studioViewport.classList.contains('has-focus');
+                if (alreadyFocused && !window.matchMedia('(hover: hover)').matches) {
+                    setFocusedCard(null);
+                } else {
+                    setFocusedCard(card);
+                    card.scrollIntoView({
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                        inline: 'center',
+                        block: 'nearest'
+                    });
+                }
+            });
+        });
+
+        studioViewport.addEventListener('mouseleave', () => {
+            if (window.matchMedia('(hover: hover)').matches) {
+                setFocusedCard(null);
+            }
+            if (studioDragCursor) studioDragCursor.classList.remove('is-visible');
+        });
+
+        // Clear tap-focus when tapping outside
+        document.addEventListener('click', (e) => {
+            if (!studioViewport.contains(e.target)) {
+                setFocusedCard(null);
+            }
+        });
+
+        // Floating "Drag" cursor pill on desktop
+        if (studioDragCursor && !prefersReducedMotion) {
+            studioViewport.addEventListener('mousemove', (e) => {
+                studioDragCursor.style.transform = `translate3d(${e.clientX + 14}px, ${e.clientY + 14}px, 0) scale(1)`;
+                studioDragCursor.classList.add('is-visible');
+            });
+        }
+
+        studioPrevBtn.addEventListener('click', () => {
+            studioViewport.scrollBy({
+                left: -getStepSize(),
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+        });
+
+        studioNextBtn.addEventListener('click', () => {
+            studioViewport.scrollBy({
+                left: getStepSize(),
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+        });
+
+        studioViewport.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                studioNextBtn.click();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                studioPrevBtn.click();
+            }
+        });
+
+        // Desktop mouse drag-to-scroll
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragScrollLeft = 0;
+
+        studioViewport.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            isDragging = true;
+            didDrag = false;
+            dragStartX = e.pageX;
+            dragScrollLeft = studioViewport.scrollLeft;
+            studioViewport.classList.add('is-dragging');
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const dx = e.pageX - dragStartX;
+            if (Math.abs(dx) > 4) didDrag = true;
+            studioViewport.scrollLeft = dragScrollLeft - dx;
+        });
+
+        const stopDrag = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            studioViewport.classList.remove('is-dragging');
+        };
+
+        window.addEventListener('mouseup', stopDrag);
+        studioViewport.addEventListener('mouseleave', stopDrag);
+
+        studioViewport.addEventListener('scroll', updateNavButtons, { passive: true });
+        window.addEventListener('resize', updateNavButtons, { passive: true });
+        updateNavButtons();
     }
 
     // Initialize PixelateHover — About Section
@@ -474,6 +757,38 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (product) {
                 // For other products, stay on page and switch the showcase tab
                 switchProductTab(product);
+                const productsSection = document.getElementById('products');
+                if (productsSection) {
+                    productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+
+    // Editorial Collection cards that target an in-page product tab
+    const collectionTabCards = document.querySelectorAll('.collection-card[data-product-tab]');
+    collectionTabCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            const targetTab = card.dataset.productTab;
+            if (targetTab) {
+                e.preventDefault();
+                switchProductTab(targetTab);
+                const explorer = document.getElementById('products-explorer');
+                if (explorer) {
+                    explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+
+    // Editorial Our Work cards that target an in-page product tab
+    const workTabCards = document.querySelectorAll('.work-card[data-work-tab]');
+    workTabCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            const targetTab = card.dataset.workTab;
+            if (targetTab) {
+                e.preventDefault();
+                switchProductTab(targetTab);
                 const productsSection = document.getElementById('products');
                 if (productsSection) {
                     productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });

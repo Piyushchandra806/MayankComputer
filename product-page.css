@@ -138,7 +138,7 @@ body {
   background: transparent;
   transition: all var(--transition-smooth);
 }
-.navbar.scrolled { top: 16px; }
+.navbar.scrolled { top: 0; }
 .navbar-container {
   width: 100%;
   max-width: 1200px;
@@ -146,21 +146,74 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 100px;
+  border-radius: 0;
   padding: 0 8px;
   border: 1px solid transparent;
   transition: all var(--transition-smooth);
 }
 .navbar.scrolled .navbar-container {
-  max-width: 900px;
-  height: 58px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 100px;
-  box-shadow: var(--glass-shadow);
-  border: 1px solid var(--glass-border);
-  padding: 0 12px 0 24px;
+  max-width: 1040px;
+  height: 62px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid transparent;
+  padding: 0 8px;
+}
+
+.nav-links a,
+.nav-dropdown-trigger {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+.nav-links a:hover,
+.nav-dropdown-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="light"] .nav-links a:hover,
+[data-theme="light"] .nav-dropdown-trigger:hover {
+  background-color: rgba(17, 17, 17, 0.06);
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Top-of-viewport progressive scroll blur on product pages */
+.viewport-top-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  pointer-events: none;
+  z-index: 990;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgba(10, 10, 15, 0.48) 0%, rgba(10, 10, 15, 0) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  transition: opacity 0.3s ease, background 0.3s ease;
+}
+@media (max-width: 768px) {
+  .viewport-top-blur {
+    height: 76px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+[data-theme="light"] .viewport-top-blur {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 100%);
+}
+.viewport-top-blur.is-active {
+  opacity: 1;
 }
 
 .logo {
