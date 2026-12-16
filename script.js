@@ -280,9 +280,10 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             animateSection('.intro-line, .intro-subtext, .intro-actions', '#intro');
-            animateSection('.studio-info, .studio-carousel-frame', '#studio-services');
-            animateSection('.wc-header', '#wedding-collection');
+            animateSection('.studio-info, .studio-carousel-frame', '#services');
             animateSection('.work-hero-title, .work-hero-aside, .work-card', '#work');
+            animateSection('.wc-header', '#wedding-collection');
+            animateSection('.testimonials-header, .testimonials-marquee-wrap', '#testimonials');
 
             // Wedding Cards Collection: Paired GSAP ScrollTrigger Staggered Grid Reveal (2 cards per batch)
             const wcCards = Array.from(document.querySelectorAll('.wc-grid .wc-card'));
@@ -313,30 +314,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             }
                         }
                     );
-                }
-            }
-
-            // Sticky Stacking Section Transition: #wedding-collection recedes behind #work as #work rises over it (zero pin jump)
-            const wcSection = document.getElementById('wedding-collection');
-            const workSection = document.getElementById('work');
-            if (wcSection && workSection) {
-                const wcInner = wcSection.querySelector('.wc-container');
-                if (wcInner) {
-                    const isDesktop = window.innerWidth > 768;
-                    window.gsap.to(wcInner, {
-                        y: () => window.innerHeight,
-                        scale: 0.96,
-                        opacity: 0.7,
-                        filter: isDesktop ? 'blur(2px)' : 'blur(0px)',
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: workSection,
-                            start: 'top bottom',
-                            end: 'top top',
-                            scrub: true,
-                            invalidateOnRefresh: true
-                        }
-                    });
                 }
             }
         });

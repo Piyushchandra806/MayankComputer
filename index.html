@@ -32,7 +32,7 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="border-glow.css?v=1">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=4">
     <link rel="stylesheet" href="theme-toggle.css?v=1">
     <link rel="stylesheet" href="scroll-expand.css?v=3">
     <link rel="stylesheet" href="light-rays.css?v=1">
@@ -83,9 +83,9 @@
                     </button>
                     <div class="nav-dropdown" id="products-dropdown-menu" role="menu"
                         aria-labelledby="products-menu-trigger">
-                        <a href="#products" role="menuitem">
+                        <a href="#services" role="menuitem">
                             <span class="dd-icon">✨</span>
-                            <span class="dd-item-title">All Products</span>
+                            <span class="dd-item-title">All Services &amp; Products</span>
                         </a>
                         <div class="nav-dropdown-divider"></div>
                         <a href="/products/wedding-cards" role="menuitem">
@@ -97,19 +97,19 @@
                             <span class="dd-item-title">Posters</span>
                         </a>
                         <div class="nav-dropdown-divider"></div>
-                        <a href="/#products" data-product="school-id-cards" role="menuitem">
+                        <a href="#services" role="menuitem">
                             <span class="dd-icon">🎓</span>
                             <span class="dd-item-title">School / ID Cards</span>
                         </a>
-                        <a href="/#products" data-product="visiting-cards" role="menuitem">
+                        <a href="#services" role="menuitem">
                             <span class="dd-icon">🪪</span>
                             <span class="dd-item-title">Visiting Cards</span>
                         </a>
-                        <a href="/#products" data-product="letterhead-printing" role="menuitem">
+                        <a href="#services" role="menuitem">
                             <span class="dd-icon">📄</span>
                             <span class="dd-item-title">Letterhead Printing</span>
                         </a>
-                        <a href="/#products" data-product="photocopy-xerox" role="menuitem">
+                        <a href="#services" role="menuitem">
                             <span class="dd-icon">📠</span>
                             <span class="dd-item-title">Photocopy &amp; Xerox</span>
                         </a>
@@ -201,7 +201,7 @@
         </section>
 
         <!-- Section 02: Our Printing Services (Horizontal Showcase) -->
-        <section id="studio-services" class="studio-services-section" aria-labelledby="studio-services-heading">
+        <section id="services" class="studio-services-section" aria-labelledby="studio-services-heading">
             <div class="studio-card-shell">
                 <div class="studio-layout">
                     <!-- Left Side: Content & Controls -->
@@ -235,8 +235,8 @@
                                     </svg>
                                 </button>
                             </div>
-                            <a href="#services" class="studio-all-btn">
-                                <span>View All Services</span>
+                            <a href="#contact" class="studio-all-btn">
+                                <span>Request Custom Print</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M5 12h14M13 5l7 7-7 7" />
@@ -392,6 +392,126 @@
                 </div>
             </div>
         </section>
+
+        <!-- Section 3: Our Work – Editorial Staggered Showcase -->
+        <section id="work" class="work-section" aria-labelledby="work-heading">
+            <div class="work-container">
+                <!-- Editorial Hero Header -->
+                <div class="work-hero">
+                    <div class="work-hero-content">
+                        <h2 id="work-heading" class="work-hero-title">
+                            Our Work,<br>Made to Impress
+                        </h2>
+                        <div class="work-hero-aside">
+                            <p class="work-hero-desc">
+                                Discover thoughtfully crafted prints that bring together timeless design, crisp detail,
+                                and distinctive character.
+                            </p>
+                            <div class="work-hero-arrow" aria-hidden="true">
+                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 7L29 29M29 29V11M29 29H11" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="square" stroke-linejoin="miter" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staggered 4-Card Work Showcase -->
+                <div class="work-showcase-grid" role="list">
+                    <!-- Card 1: Royal Shadi Cards -->
+                    <a href="/products/wedding-cards" class="work-card work-card--step-1" role="listitem"
+                        aria-label="Royal Shadi Cards — Wedding category">
+                        <div class="work-card-media">
+                            <img src="wedding-card-showcase.jpg" alt="Royal Shadi Cards with gold foil stamping"
+                                class="work-card-img" loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Royal Shadi Cards</span>
+                            <span class="work-card-pill">Wedding</span>
+                        </div>
+                    </a>
+
+                    <!-- Card 2: Luxury Visiting Cards -->
+                    <a href="#services" class="work-card work-card--step-2" role="listitem"
+                        aria-label="Luxury Visiting Cards — Business category">
+                        <div class="work-card-media">
+                            <img src="card-front.jpg" alt="Luxury 350 GSM Visiting Cards with metallic finish"
+                                class="work-card-img" loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Luxury Visiting Cards</span>
+                            <span class="work-card-pill">Business</span>
+                        </div>
+                    </a>
+
+                    <!-- Card 3: Posters & Flex Banners -->
+                    <a href="/products/posters" class="work-card work-card--step-3" role="listitem"
+                        aria-label="Posters & Flex Banners — Large Format category">
+                        <div class="work-card-media">
+                            <img src="poster-art-showcase.jpg"
+                                alt="High-definition large format posters and flex banners" class="work-card-img"
+                                loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Posters &amp; Flex Banners</span>
+                            <span class="work-card-pill">Large Format</span>
+                        </div>
+                    </a>
+
+                    <!-- Card 4: Executive Letterheads -->
+                    <a href="#services" class="work-card work-card--step-4" role="listitem"
+                        aria-label="Executive Letterheads — Stationery category">
+                        <div class="work-card-media">
+                            <img src="letterhead-showcase.jpg" alt="Executive bond letterheads and corporate stationery"
+                                class="work-card-img" loading="lazy" decoding="async">
+                            <div class="work-card-scrim" aria-hidden="true"></div>
+                        </div>
+                        <div class="work-card-notch" aria-hidden="true">
+                            <span class="work-card-arrow">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="work-card-footer">
+                            <span class="work-card-name">Executive Letterheads</span>
+                            <span class="work-card-pill">Stationery</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
 
         <!-- Section 03: Wedding Cards Collection (Paired Staggered Grid) -->
         <section id="wedding-collection" class="wedding-collection-section"
@@ -586,233 +706,6 @@
         </section>
 
 
-        <!-- Section 3: Our Work – Editorial Staggered Showcase -->
-        <section id="work" class="work-section" aria-labelledby="work-heading">
-            <div class="work-container">
-                <!-- Editorial Hero Header -->
-                <div class="work-hero">
-                    <div class="work-hero-content">
-                        <h2 id="work-heading" class="work-hero-title">
-                            Our Work,<br>Made to Impress
-                        </h2>
-                        <div class="work-hero-aside">
-                            <p class="work-hero-desc">
-                                Discover thoughtfully crafted prints that bring together timeless design, crisp detail,
-                                and distinctive character.
-                            </p>
-                            <div class="work-hero-arrow" aria-hidden="true">
-                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M7 7L29 29M29 29V11M29 29H11" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="square" stroke-linejoin="miter" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Staggered 4-Card Work Showcase -->
-                <div class="work-showcase-grid" role="list">
-                    <!-- Card 1: Royal Shadi Cards -->
-                    <a href="/products/wedding-cards" class="work-card work-card--step-1" role="listitem"
-                        aria-label="Royal Shadi Cards — Wedding category">
-                        <div class="work-card-media">
-                            <img src="wedding-card-showcase.jpg" alt="Royal Shadi Cards with gold foil stamping"
-                                class="work-card-img" loading="lazy" decoding="async">
-                            <div class="work-card-scrim" aria-hidden="true"></div>
-                        </div>
-                        <div class="work-card-notch" aria-hidden="true">
-                            <span class="work-card-arrow">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="work-card-footer">
-                            <span class="work-card-name">Royal Shadi Cards</span>
-                            <span class="work-card-pill">Wedding</span>
-                        </div>
-                    </a>
-
-                    <!-- Card 2: Luxury Visiting Cards -->
-                    <a href="#studio-services" class="work-card work-card--step-2" role="listitem" aria-label="Luxury Visiting Cards — Business category">
-                        <div class="work-card-media">
-                            <img src="card-front.jpg" alt="Luxury 350 GSM Visiting Cards with metallic finish"
-                                class="work-card-img" loading="lazy" decoding="async">
-                            <div class="work-card-scrim" aria-hidden="true"></div>
-                        </div>
-                        <div class="work-card-notch" aria-hidden="true">
-                            <span class="work-card-arrow">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="work-card-footer">
-                            <span class="work-card-name">Luxury Visiting Cards</span>
-                            <span class="work-card-pill">Business</span>
-                        </div>
-                    </a>
-
-                    <!-- Card 3: Posters & Flex Banners -->
-                    <a href="/products/posters" class="work-card work-card--step-3" role="listitem"
-                        aria-label="Posters & Flex Banners — Large Format category">
-                        <div class="work-card-media">
-                            <img src="poster-art-showcase.jpg"
-                                alt="High-definition large format posters and flex banners" class="work-card-img"
-                                loading="lazy" decoding="async">
-                            <div class="work-card-scrim" aria-hidden="true"></div>
-                        </div>
-                        <div class="work-card-notch" aria-hidden="true">
-                            <span class="work-card-arrow">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="work-card-footer">
-                            <span class="work-card-name">Posters &amp; Flex Banners</span>
-                            <span class="work-card-pill">Large Format</span>
-                        </div>
-                    </a>
-
-                    <!-- Card 4: Executive Letterheads -->
-                    <a href="#studio-services" class="work-card work-card--step-4" role="listitem" aria-label="Executive Letterheads — Stationery category">
-                        <div class="work-card-media">
-                            <img src="letterhead-showcase.jpg" alt="Executive bond letterheads and corporate stationery"
-                                class="work-card-img" loading="lazy" decoding="async">
-                            <div class="work-card-scrim" aria-hidden="true"></div>
-                        </div>
-                        <div class="work-card-notch" aria-hidden="true">
-                            <span class="work-card-arrow">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M7 17L17 7M17 7H8M17 7V16" />
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="work-card-footer">
-                            <span class="work-card-name">Executive Letterheads</span>
-                            <span class="work-card-pill">Stationery</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            </div><!-- /#products-explorer -->
-        </section>
-
-
-        <!-- Section 5: Services -->
-        <section id="services" class="services-section">
-            <!-- Giant Background Watermark -->
-            <div class="services-watermark" aria-hidden="true">SERVICES</div>
-
-            <!-- Circuit Traces Background SVG -->
-            <div class="services-circuit-bg" aria-hidden="true">
-                <svg class="services-circuit-svg" viewBox="0 0 1440 650" fill="none" preserveAspectRatio="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <!-- Left circuit traces in violet glow -->
-                    <path d="M-40 180 L160 180 L240 260 L380 260" stroke="rgba(168, 85, 247, 0.3)" stroke-width="1.5"
-                        stroke-dasharray="4 4" />
-                    <circle cx="380" cy="260" r="4" fill="#a855f7" />
-                    <circle cx="380" cy="260" r="10" fill="rgba(168, 85, 247, 0.2)" />
-
-                    <path d="M-40 340 L110 340 L190 420 L310 420" stroke="rgba(255, 255, 255, 0.15)"
-                        stroke-width="1.5" />
-                    <circle cx="310" cy="420" r="3.5" fill="#ffffff" />
-                    <circle cx="310" cy="420" r="8" fill="rgba(255, 255, 255, 0.15)" />
-
-                    <!-- Right circuit traces in violet glow -->
-                    <path d="M1480 190 L1260 190 L1180 270 L1040 270" stroke="rgba(168, 85, 247, 0.3)"
-                        stroke-width="1.5" stroke-dasharray="4 4" />
-                    <circle cx="1040" cy="270" r="4" fill="#a855f7" />
-                    <circle cx="1040" cy="270" r="10" fill="rgba(168, 85, 247, 0.2)" />
-
-                    <path d="M1480 360 L1300 360 L1220 440 L1100 440" stroke="rgba(255, 255, 255, 0.15)"
-                        stroke-width="1.5" />
-                    <circle cx="1100" cy="440" r="3.5" fill="#ffffff" />
-                    <circle cx="1100" cy="440" r="8" fill="rgba(255, 255, 255, 0.15)" />
-                </svg>
-            </div>
-
-            <div class="section-container">
-                <div class="section-header section-header--left">
-                    <span class="section-label">Services</span>
-                    <h2 class="section-title">What We Do</h2>
-                    <p class="section-subtitle section-subtitle--left">Quality printing, fast turnaround, and friendly
-                        counter service.</p>
-                </div>
-
-                <div class="services-grid">
-                    <!-- Card 1: School / ID Cards -->
-                    <div class="service-card" tabindex="0" data-target-product="school-id-cards">
-                        <div class="service-card__header">
-                            <span class="service-card__tag">ID — 04</span>
-                            <span class="service-card__stamp"><span>Mayank Press</span></span>
-                        </div>
-                        <h3 class="service-card__title">School / ID Cards</h3>
-                        <p class="service-card__desc">Durable PVC ID cards with custom branded lanyards.</p>
-                    </div>
-
-                    <!-- Card 2: Shadi Cards -->
-                    <div class="service-card" tabindex="0" data-target-product="wedding-cards">
-                        <div class="service-card__header">
-                            <span class="service-card__tag">WC — 01</span>
-                            <span class="service-card__stamp"><span>Mayank Press</span></span>
-                        </div>
-                        <h3 class="service-card__title">Shadi Cards</h3>
-                        <p class="service-card__desc">Custom wedding invitations, from traditional to modern styles.</p>
-                    </div>
-
-                    <!-- Card 3: Visiting Cards -->
-                    <div class="service-card" tabindex="0" data-target-product="visiting-cards">
-                        <div class="service-card__header">
-                            <span class="service-card__tag">VC — 03</span>
-                            <span class="service-card__stamp"><span>Mayank Press</span></span>
-                        </div>
-                        <h3 class="service-card__title">Visiting Cards</h3>
-                        <p class="service-card__desc">Sharp, professional cards with matte, gloss, or foil finishes.</p>
-                    </div>
-
-                    <!-- Card 4: Poster Printing -->
-                    <div class="service-card" tabindex="0" data-target-product="poster-printing">
-                        <div class="service-card__header">
-                            <span class="service-card__tag">PS — 02</span>
-                            <span class="service-card__stamp"><span>Mayank Press</span></span>
-                        </div>
-                        <h3 class="service-card__title">Poster Printing</h3>
-                        <p class="service-card__desc">Vibrant large-format posters and flex banners for events and
-                            shops.</p>
-                    </div>
-
-                    <!-- Card 5: Letterhead Printing -->
-                    <div class="service-card" tabindex="0" data-target-product="letterhead-printing">
-                        <div class="service-card__header">
-                            <span class="service-card__tag">LH — 05</span>
-                            <span class="service-card__stamp"><span>Mayank Press</span></span>
-                        </div>
-                        <h3 class="service-card__title">Letterhead Printing</h3>
-                        <p class="service-card__desc">Branded letterheads and envelopes for your business.</p>
-                    </div>
-
-                    <!-- Card 6: Photocopy & Xerox -->
-                    <div class="service-card" tabindex="0" data-target-product="photocopy-xerox">
-                        <div class="service-card__header">
-                            <span class="service-card__tag">XC — 06</span>
-                            <span class="service-card__stamp"><span>Mayank Press</span></span>
-                        </div>
-                        <h3 class="service-card__title">Photocopy &amp; Xerox</h3>
-                        <p class="service-card__desc">Quick black &amp; white or color copies, scanning, and binding.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            </div><!-- /#products-explorer -->
-        </section>
-
         <!-- Section 6: About Us -->
         <section id="about" class="about-section">
             <div class="section-container">
@@ -852,7 +745,300 @@
                     </div>
                 </div>
             </div>
-            </div><!-- /#products-explorer -->
+        </section>
+
+        <!-- Section 6.5: Customer Testimonials (Animated Dual-Row Marquee) -->
+        <section id="testimonials" class="testimonials-section" aria-labelledby="testimonials-heading">
+            <div class="testimonials-header">
+                <span class="testimonials-eyebrow">Customer Testimonials</span>
+                <h2 id="testimonials-heading" class="testimonials-title">
+                    Trusted by families &amp; local businesses.
+                </h2>
+                <p class="testimonials-subtitle">
+                    Honest feedback from customers who rely on Mayank Computer for wedding invitations, business cards,
+                    flex banners, and daily printing.
+                </p>
+            </div>
+
+            <div class="testimonials-marquee-wrap">
+                <!-- Row 1: Smooth Leftward Marquee -->
+                <div class="testimonials-track-outer testimonials-track-outer--row1">
+                    <div class="testimonials-track testimonials-track--left">
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Wedding Cards</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Got our family Shadi cards printed with gold foil
+                                stamping. The paper finish and print clarity exceeded expectations and were delivered
+                                right on time.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">RS</span>
+                                <div>
+                                    <div class="testimonial-name">Rajesh Sharma</div>
+                                    <div class="testimonial-meta">Jaijaipur · Shadi Card Suite</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Visiting Cards</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Ordered 350 GSM matte visiting cards for my shop. Crisp
+                                lettering, rich texture, and very reasonable pricing compared to anywhere nearby.&rdquo;
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">AK</span>
+                                <div>
+                                    <div class="testimonial-name">Amit Kumar</div>
+                                    <div class="testimonial-meta">Local Business Owner</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Flex &amp; Banners</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Our shop hoarding and event flex banners came out super
+                                vibrant. Even in outdoor sunlight, the star flex quality has held up really well.&rdquo;
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">VP</span>
+                                <div>
+                                    <div class="testimonial-name">Vikash Patel</div>
+                                    <div class="testimonial-meta">Retail Store, Jaijaipur</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Letterheads</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;120 GSM bond letterheads and matching envelopes for our
+                                office look sharp and run smoothly through our laser printer.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">MG</span>
+                                <div>
+                                    <div class="testimonial-name">Manoj Gupta</div>
+                                    <div class="testimonial-meta">Chartered Accountant Office</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Duplicate set for seamless infinite loop -->
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Wedding Cards</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Got our family Shadi cards printed with gold foil
+                                stamping. The paper finish and print clarity exceeded expectations and were delivered
+                                right on time.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">RS</span>
+                                <div>
+                                    <div class="testimonial-name">Rajesh Sharma</div>
+                                    <div class="testimonial-meta">Jaijaipur · Shadi Card Suite</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Visiting Cards</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Ordered 350 GSM matte visiting cards for my shop. Crisp
+                                lettering, rich texture, and very reasonable pricing compared to anywhere nearby.&rdquo;
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">AK</span>
+                                <div>
+                                    <div class="testimonial-name">Amit Kumar</div>
+                                    <div class="testimonial-meta">Local Business Owner</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Flex &amp; Banners</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Our shop hoarding and event flex banners came out super
+                                vibrant. Even in outdoor sunlight, the star flex quality has held up really well.&rdquo;
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">VP</span>
+                                <div>
+                                    <div class="testimonial-name">Vikash Patel</div>
+                                    <div class="testimonial-meta">Retail Store, Jaijaipur</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Letterheads</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;120 GSM bond letterheads and matching envelopes for our
+                                office look sharp and run smoothly through our laser printer.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">MG</span>
+                                <div>
+                                    <div class="testimonial-name">Manoj Gupta</div>
+                                    <div class="testimonial-meta">Chartered Accountant Office</div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Row 2: Smooth Rightward Marquee -->
+                <div class="testimonials-track-outer testimonials-track-outer--row2">
+                    <div class="testimonials-track testimonials-track--right">
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">School ID Cards</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;We get our school&rsquo;s student PVC ID cards and
+                                printed satin lanyards made here every session. Durable cards and fast bulk
+                                turnaround.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">SP</span>
+                                <div>
+                                    <div class="testimonial-name">Sunita Verma</div>
+                                    <div class="testimonial-meta">School Administrator</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Posters &amp; Flyers</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Needed urgent event posters and pamphlets the same day.
+                                The color accuracy and clean layout support at the counter saved us so much time.&rdquo;
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">NK</span>
+                                <div>
+                                    <div class="testimonial-name">Nikhil Kashyap</div>
+                                    <div class="testimonial-meta">Event Organizer</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Print &amp; Binding</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;My go-to counter for spiral binding, high-speed color
+                                prints, and office letterheads. Always polite service and neat finishing.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">DM</span>
+                                <div>
+                                    <div class="testimonial-name">Deepak Mishra</div>
+                                    <div class="testimonial-meta">Office &amp; Stationery Client</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Shadi Cards</span>
+                                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;They patiently showed us multiple card samples and
+                                printed 500 laser-cut wedding invitations without a single alignment error.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar" aria-hidden="true">PK</span>
+                                <div>
+                                    <div class="testimonial-name">Prakash Tiwari</div>
+                                    <div class="testimonial-meta">Jaijaipur · Wedding Order</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Duplicate set for seamless infinite loop -->
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">School ID Cards</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;We get our school&rsquo;s student PVC ID cards and
+                                printed satin lanyards made here every session. Durable cards and fast bulk
+                                turnaround.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">SP</span>
+                                <div>
+                                    <div class="testimonial-name">Sunita Verma</div>
+                                    <div class="testimonial-meta">School Administrator</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Posters &amp; Flyers</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;Needed urgent event posters and pamphlets the same day.
+                                The color accuracy and clean layout support at the counter saved us so much time.&rdquo;
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">NK</span>
+                                <div>
+                                    <div class="testimonial-name">Nikhil Kashyap</div>
+                                    <div class="testimonial-meta">Event Organizer</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Print &amp; Binding</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;My go-to counter for spiral binding, high-speed color
+                                prints, and office letterheads. Always polite service and neat finishing.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">DM</span>
+                                <div>
+                                    <div class="testimonial-name">Deepak Mishra</div>
+                                    <div class="testimonial-meta">Office &amp; Stationery Client</div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card" aria-hidden="true">
+                            <div class="testimonial-top">
+                                <span class="testimonial-service">Shadi Cards</span>
+                                <span class="testimonial-stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-quote">&ldquo;They patiently showed us multiple card samples and
+                                printed 500 laser-cut wedding invitations without a single alignment error.&rdquo;</p>
+                            <div class="testimonial-author">
+                                <span class="testimonial-avatar">PK</span>
+                                <div>
+                                    <div class="testimonial-name">Prakash Tiwari</div>
+                                    <div class="testimonial-meta">Jaijaipur · Wedding Order</div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Section 7: Visit Our Shop (MAYANK FLAX & PRINTING PRESS, Jaijaipur) — Apple Maps Styled -->
@@ -893,7 +1079,6 @@
                     </div>
                 </div>
             </div>
-            </div><!-- /#products-explorer -->
         </section>
 
         <!-- Section 8: Ultra-Premium Glassmorphism Contact Section -->
@@ -1063,7 +1248,6 @@
                     </div>
                 </div>
             </div>
-            </div><!-- /#products-explorer -->
         </section>
     </main>
 
